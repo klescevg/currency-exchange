@@ -45,9 +45,4 @@ public class CurrencyDaoImpl implements CurrencyDao {
             throw new RuntimeException(e);
         }
     }
-
-    @Override
-    public void update(Currency currency) {
-
-    }
 }
