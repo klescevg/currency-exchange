@@ -3,11 +3,14 @@ package com.klescevg.currencyexchange.dao;
 import com.klescevg.currencyexchange.models.Currency;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CurrencyDaoImpl implements CurrencyDao {
     private final String URL = "jdbc:sqlite:src/main/resources/database/currency_exchange.db";
     private final String INSERT_SQL = "INSERT INTO Currencies(Code, FullName, Sign) VALUES(?, ?, ?)";
     private final String SELECT_SQL = "SELECT * FROM Currencies WHERE ID = ?";
+    private final String SELECT_ALL_SQL = "SELECT * FROM Currencies";
 
     @Override
     public void create(Currency currency) {
@@ -40,6 +43,28 @@ public class CurrencyDaoImpl implements CurrencyDao {
                 currency.setSign(resultSet.getString("Sign"));
 
                 return currency;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public List<Currency> readAll() {
+        try (Connection connection = DriverManager.getConnection(URL);
+             Statement selectAllStmt = connection.createStatement()) {
+
+            try (ResultSet resultSet = selectAllStmt.executeQuery(SELECT_ALL_SQL)) {
+                List<Currency> currencies = new ArrayList<>();
+                while (resultSet.next()) {
+                    Currency currency = new Currency();
+                    currency.setId(resultSet.getInt("ID"));
+                    currency.setCode(resultSet.getString("Code"));
+                    currency.setFullName(resultSet.getString("FullName"));
+                    currency.setSign(resultSet.getString("Sign"));
+                    currencies.add(currency);
+                }
+                return currencies;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
