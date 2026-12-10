@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface CurrencyDao {
     void create(Currency currency);
-    Currency read(int id);
+    Currency read(String code);
     List<Currency> readAll();
 }

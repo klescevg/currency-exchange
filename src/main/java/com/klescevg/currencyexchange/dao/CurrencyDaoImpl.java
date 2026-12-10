@@ -9,7 +9,7 @@ import java.util.List;
 public class CurrencyDaoImpl implements CurrencyDao {
     private final String URL = "jdbc:sqlite:src/main/resources/database/currency_exchange.db";
     private final String INSERT_SQL = "INSERT INTO Currencies(Code, FullName, Sign) VALUES(?, ?, ?)";
-    private final String SELECT_SQL = "SELECT * FROM Currencies WHERE ID = ?";
+    private final String SELECT_SQL = "SELECT * FROM Currencies WHERE Code = ?";
     private final String SELECT_ALL_SQL = "SELECT * FROM Currencies";
 
     @Override
@@ -27,11 +27,11 @@ public class CurrencyDaoImpl implements CurrencyDao {
     }
 
     @Override
-    public Currency read(int id) {
+    public Currency read(String code) {
         try (Connection connection = DriverManager.getConnection(URL);
              PreparedStatement selectStmt = connection.prepareStatement(SELECT_SQL)) {
 
-            selectStmt.setInt(1, id);
+            selectStmt.setString(1, code);
 
             try (ResultSet resultSet = selectStmt.executeQuery()) {
                 resultSet.next();
