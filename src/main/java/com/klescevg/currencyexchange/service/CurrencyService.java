@@ -3,20 +3,23 @@ package com.klescevg.currencyexchange.service;
 import com.klescevg.currencyexchange.dao.CurrencyDao;
 import com.klescevg.currencyexchange.dto.CurrencyCreationDto;
 import com.klescevg.currencyexchange.dto.CurrencyDto;
+import com.klescevg.currencyexchange.mapper.CurrencyMapper;
 import com.klescevg.currencyexchange.model.Currency;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class CurrencyService {
-    CurrencyDao currencyDao;
+    private final CurrencyDao currencyDao;
+    private final CurrencyMapper currencyMapper;
 
-    public CurrencyService(CurrencyDao currencyDao) {
+    public CurrencyService(CurrencyDao currencyDao, CurrencyMapper currencyMapper) {
         this.currencyDao = currencyDao;
+        this.currencyMapper = currencyMapper;
     }
 
     public CurrencyDto createCurrency(CurrencyCreationDto currencyCreationDto) {
-        Currency currency = new Currency(currencyCreationDto.code(), currencyCreationDto.fullName(), currencyCreationDto.sign());
+        Currency currency = currencyMapper.toCurrency(currencyCreationDto);
         currencyDao.create(currency);
 
         return getCurrency(currencyCreationDto.code());
@@ -24,7 +27,7 @@ public class CurrencyService {
 
     public CurrencyDto getCurrency(String code) {
         Currency currency = currencyDao.read(code);
-        return new CurrencyDto(currency.getId(), currency.getCode(), currency.getFullName(), currency.getSign());
+        return currencyMapper.toDto(currency);
     }
 
     public List<CurrencyDto> getCurrencies() {
@@ -32,7 +35,7 @@ public class CurrencyService {
         List<CurrencyDto> currencyDtos = new ArrayList<>();
 
         for(Currency currency : currencies) {
-            CurrencyDto currencyDto = new CurrencyDto(currency.getId(), currency.getCode(), currency.getFullName(), currency.getSign());
+            CurrencyDto currencyDto = currencyMapper.toDto(currency);
             currencyDtos.add(currencyDto);
         }
 
