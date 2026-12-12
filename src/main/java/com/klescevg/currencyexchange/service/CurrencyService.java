@@ -20,18 +20,18 @@ public class CurrencyService {
 
     public CurrencyDto createCurrency(CurrencyCreationDto currencyCreationDto) {
         Currency currency = currencyMapper.toCurrency(currencyCreationDto);
-        currencyDao.create(currency);
+        currencyDao.insert(currency);
 
         return getCurrency(currencyCreationDto.code());
     }
 
     public CurrencyDto getCurrency(String code) {
-        Currency currency = currencyDao.read(code);
+        Currency currency = currencyDao.findByCode(code);
         return currencyMapper.toDto(currency);
     }
 
     public List<CurrencyDto> getCurrencies() {
-        List<Currency> currencies = currencyDao.readAll();
+        List<Currency> currencies = currencyDao.findAll();
         List<CurrencyDto> currencyDtos = new ArrayList<>();
 
         for(Currency currency : currencies) {

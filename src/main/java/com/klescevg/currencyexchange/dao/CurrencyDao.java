@@ -5,7 +5,7 @@ import com.klescevg.currencyexchange.model.Currency;
 import java.util.List;
 
 public interface CurrencyDao {
-    void create(Currency currency);
-    Currency read(String code);
-    List<Currency> readAll();
+    void insert(Currency currency);
+    Currency findByCode(String code);
+    List<Currency> findAll();
 }

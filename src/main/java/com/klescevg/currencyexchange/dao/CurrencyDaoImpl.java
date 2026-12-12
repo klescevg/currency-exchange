@@ -13,7 +13,7 @@ public class CurrencyDaoImpl implements CurrencyDao {
     private final String SELECT_ALL_SQL = "SELECT * FROM Currencies";
 
     @Override
-    public void create(Currency currency) {
+    public void insert(Currency currency) {
         try (Connection connection = DriverManager.getConnection(URL);
              PreparedStatement insertStmt = connection.prepareStatement(INSERT_SQL)) {
             insertStmt.setString(1, currency.getCode());
@@ -27,7 +27,7 @@ public class CurrencyDaoImpl implements CurrencyDao {
     }
 
     @Override
-    public Currency read(String code) {
+    public Currency findByCode(String code) {
         try (Connection connection = DriverManager.getConnection(URL);
              PreparedStatement selectStmt = connection.prepareStatement(SELECT_SQL)) {
 
@@ -50,7 +50,7 @@ public class CurrencyDaoImpl implements CurrencyDao {
     }
 
     @Override
-    public List<Currency> readAll() {
+    public List<Currency> findAll() {
         try (Connection connection = DriverManager.getConnection(URL);
              Statement selectAllStmt = connection.createStatement()) {
 
