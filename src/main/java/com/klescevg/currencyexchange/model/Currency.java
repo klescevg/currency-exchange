@@ -1,4 +1,4 @@
-package com.klescevg.currencyexchange.models;
+package com.klescevg.currencyexchange.model;
 
 public class Currency {
     private int id;

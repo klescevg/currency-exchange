@@ -1,6 +1,6 @@
 package com.klescevg.currencyexchange.dao;
 
-import com.klescevg.currencyexchange.models.Currency;
+import com.klescevg.currencyexchange.model.Currency;
 
 import java.sql.*;
 import java.util.ArrayList;

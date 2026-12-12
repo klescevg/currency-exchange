@@ -1,9 +1,9 @@
-package com.klescevg.currencyexchange.services;
+package com.klescevg.currencyexchange.service;
 
 import com.klescevg.currencyexchange.dao.CurrencyDao;
 import com.klescevg.currencyexchange.dto.CurrencyCreationDto;
 import com.klescevg.currencyexchange.dto.CurrencyDto;
-import com.klescevg.currencyexchange.models.Currency;
+import com.klescevg.currencyexchange.model.Currency;
 
 import java.util.ArrayList;
 import java.util.List;
