@@ -1,5 +1,6 @@
 package com.klescevg.currencyexchange.dao;
 
+import com.klescevg.currencyexchange.db.ConnectionManager;
 import com.klescevg.currencyexchange.model.Currency;
 
 import java.sql.*;
@@ -7,14 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CurrencyDaoImpl implements CurrencyDao {
-    private final String URL = "jdbc:sqlite:src/main/resources/database/currency_exchange.db";
     private final String INSERT_SQL = "INSERT INTO Currencies(Code, FullName, Sign) VALUES(?, ?, ?)";
     private final String SELECT_SQL = "SELECT * FROM Currencies WHERE Code = ?";
     private final String SELECT_ALL_SQL = "SELECT * FROM Currencies";
 
     @Override
     public void insert(Currency currency) {
-        try (Connection connection = DriverManager.getConnection(URL);
+        try (Connection connection = ConnectionManager.getConnection();
              PreparedStatement insertStmt = connection.prepareStatement(INSERT_SQL)) {
             insertStmt.setString(1, currency.getCode());
             insertStmt.setString(2, currency.getFullName());
@@ -28,12 +28,13 @@ public class CurrencyDaoImpl implements CurrencyDao {
 
     @Override
     public Currency findByCode(String code) {
-        try (Connection connection = DriverManager.getConnection(URL);
+        try (Connection connection = ConnectionManager.getConnection();
              PreparedStatement selectStmt = connection.prepareStatement(SELECT_SQL)) {
 
             selectStmt.setString(1, code);
 
             try (ResultSet resultSet = selectStmt.executeQuery()) {
+                //add validation that resultNext is not null and throw 404 error if so
                 resultSet.next();
 
                 Currency currency = new Currency();
@@ -51,7 +52,7 @@ public class CurrencyDaoImpl implements CurrencyDao {
 
     @Override
     public List<Currency> findAll() {
-        try (Connection connection = DriverManager.getConnection(URL);
+        try (Connection connection = ConnectionManager.getConnection();
              Statement selectAllStmt = connection.createStatement()) {
 
             try (ResultSet resultSet = selectAllStmt.executeQuery(SELECT_ALL_SQL)) {
