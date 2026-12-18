@@ -11,15 +11,13 @@ import java.util.List;
 
 public class CurrencyService {
     private final CurrencyDao currencyDao;
-    private final CurrencyMapper currencyMapper;
 
-    public CurrencyService(CurrencyDao currencyDao, CurrencyMapper currencyMapper) {
+    public CurrencyService(CurrencyDao currencyDao) {
         this.currencyDao = currencyDao;
-        this.currencyMapper = currencyMapper;
     }
 
     public CurrencyDto createCurrency(CurrencyCreationDto currencyCreationDto) {
-        Currency currency = currencyMapper.toCurrency(currencyCreationDto);
+        Currency currency = CurrencyMapper.toCurrency(currencyCreationDto);
         currencyDao.insert(currency);
 
         return getCurrency(currencyCreationDto.code());
@@ -27,7 +25,7 @@ public class CurrencyService {
 
     public CurrencyDto getCurrency(String code) {
         Currency currency = currencyDao.findByCode(code);
-        return currencyMapper.toDto(currency);
+        return CurrencyMapper.toDto(currency);
     }
 
     public List<CurrencyDto> getCurrencies() {
@@ -35,7 +33,7 @@ public class CurrencyService {
         List<CurrencyDto> currencyDtos = new ArrayList<>();
 
         for(Currency currency : currencies) {
-            CurrencyDto currencyDto = currencyMapper.toDto(currency);
+            CurrencyDto currencyDto = CurrencyMapper.toDto(currency);
             currencyDtos.add(currencyDto);
         }
 

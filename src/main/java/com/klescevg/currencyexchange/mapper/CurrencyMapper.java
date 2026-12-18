@@ -4,8 +4,10 @@ import com.klescevg.currencyexchange.dto.CurrencyCreationDto;
 import com.klescevg.currencyexchange.dto.CurrencyDto;
 import com.klescevg.currencyexchange.model.Currency;
 
-public class CurrencyMapper {
-    public CurrencyDto toDto(Currency currency) {
+public final class CurrencyMapper {
+    private CurrencyMapper() {}
+
+    public static CurrencyDto toDto(Currency currency) {
         return new CurrencyDto(
                 currency.getId(),
                 currency.getCode(),
@@ -14,7 +16,7 @@ public class CurrencyMapper {
         );
     }
 
-    public Currency toCurrency(CurrencyCreationDto currencyCreationDto) {
+    public static Currency toCurrency(CurrencyCreationDto currencyCreationDto) {
         return new Currency(
                 currencyCreationDto.code(),
                 currencyCreationDto.fullName(),
