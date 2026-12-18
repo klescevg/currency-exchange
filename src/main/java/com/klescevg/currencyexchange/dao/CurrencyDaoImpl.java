@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CurrencyDaoImpl implements CurrencyDao {
-    private final String INSERT_SQL = "INSERT INTO Currencies(Code, FullName, Sign) VALUES(?, ?, ?)";
-    private final String SELECT_SQL = "SELECT * FROM Currencies WHERE Code = ?";
-    private final String SELECT_ALL_SQL = "SELECT * FROM Currencies";
+    private static final String INSERT_SQL = "INSERT INTO Currencies(Code, FullName, Sign) VALUES(?, ?, ?)";
+    private static final String SELECT_SQL = "SELECT (ID, Code, FullName, Sign) FROM Currencies WHERE Code = ?";
+    private static final String SELECT_ALL_SQL = "SELECT (ID, Code, FullName, Sign) FROM Currencies";
 
     @Override
     public void insert(Currency currency) {
