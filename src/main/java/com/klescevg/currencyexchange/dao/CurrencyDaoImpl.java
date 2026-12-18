@@ -34,16 +34,10 @@ public class CurrencyDaoImpl implements CurrencyDao {
             selectStmt.setString(1, code);
 
             try (ResultSet resultSet = selectStmt.executeQuery()) {
-                //add validation that resultNext is not null and throw 404 error if so
+                //add validation that resultNext is not false and throw 404 error if so
                 resultSet.next();
 
-                Currency currency = new Currency();
-                currency.setId(resultSet.getInt("ID"));
-                currency.setCode(resultSet.getString("Code"));
-                currency.setFullName(resultSet.getString("FullName"));
-                currency.setSign(resultSet.getString("Sign"));
-
-                return currency;
+                return mapRow(resultSet);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -58,17 +52,21 @@ public class CurrencyDaoImpl implements CurrencyDao {
             try (ResultSet resultSet = selectAllStmt.executeQuery(SELECT_ALL_SQL)) {
                 List<Currency> currencies = new ArrayList<>();
                 while (resultSet.next()) {
-                    Currency currency = new Currency();
-                    currency.setId(resultSet.getInt("ID"));
-                    currency.setCode(resultSet.getString("Code"));
-                    currency.setFullName(resultSet.getString("FullName"));
-                    currency.setSign(resultSet.getString("Sign"));
-                    currencies.add(currency);
+                    currencies.add(mapRow(resultSet));
                 }
                 return currencies;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private static Currency mapRow(ResultSet resultSet) throws SQLException {
+        Currency currency = new Currency();
+        currency.setId(resultSet.getInt("ID"));
+        currency.setCode(resultSet.getString("Code"));
+        currency.setFullName(resultSet.getString("FullName"));
+        currency.setSign(resultSet.getString("Sign"));
+        return currency;
     }
 }
