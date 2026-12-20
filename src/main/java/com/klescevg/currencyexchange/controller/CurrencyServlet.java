@@ -39,7 +39,7 @@ public class CurrencyServlet extends HttpServlet {
             //throw error
         }
 
-        CurrencyDto currencyDto = currencyService.getCurrency(currencyCode.toUpperCase());
+        CurrencyDto currencyDto = currencyService.getCurrency(currencyCode);
         String currencyAsString = objectMapper.writeValueAsString(currencyDto);
         pw.write(currencyAsString);
 

@@ -8,6 +8,7 @@ import com.klescevg.currencyexchange.model.Currency;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class CurrencyService {
     private final CurrencyDao currencyDao;
@@ -18,13 +19,14 @@ public class CurrencyService {
 
     public CurrencyDto createCurrency(CurrencyCreationDto currencyCreationDto) {
         Currency currency = CurrencyMapper.toCurrency(currencyCreationDto);
+        currency.setCode(normalizeCode(currency.getCode()));
         currencyDao.insert(currency);
 
-        return getCurrency(currencyCreationDto.code());
+        return getCurrency(currency.getCode());
     }
 
     public CurrencyDto getCurrency(String code) {
-        Currency currency = currencyDao.findByCode(code);
+        Currency currency = currencyDao.findByCode(normalizeCode(code));
         return CurrencyMapper.toDto(currency);
     }
 
@@ -38,5 +40,9 @@ public class CurrencyService {
         }
 
         return currencyDtos;
+    }
+
+    private static String normalizeCode(String code) {
+        return code.toUpperCase(Locale.ROOT).trim();
     }
 }
