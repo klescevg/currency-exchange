@@ -1,6 +1,7 @@
 package com.klescevg.currencyexchange.controller;
 
 import com.klescevg.currencyexchange.dao.CurrencyDaoImpl;
+import com.klescevg.currencyexchange.dto.CurrencyCreationDto;
 import com.klescevg.currencyexchange.dto.CurrencyDto;
 import com.klescevg.currencyexchange.service.CurrencyService;
 import jakarta.servlet.annotation.WebServlet;
@@ -31,5 +32,31 @@ public class CurrenciesServlet extends HttpServlet {
         List<CurrencyDto> currencyDtoList = currencyService.getCurrencies();
         String currencyAsString = objectMapper.writeValueAsString(currencyDtoList);
         pw.write(currencyAsString);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        req.setCharacterEncoding("UTF-8");
+        resp.setContentType("application/json;charset=UTF-8");
+        PrintWriter pw = resp.getWriter();
+
+        String code = getValidParameter(req, "code");
+        String name = getValidParameter(req, "name");
+        String sign = getValidParameter(req, "sign");
+
+        CurrencyCreationDto currencyCreationDto = new CurrencyCreationDto(code, name, sign);
+
+        CurrencyDto currencyDto = currencyService.createCurrency(currencyCreationDto);
+        resp.setStatus(HttpServletResponse.SC_CREATED);
+        String currencyAsString = objectMapper.writeValueAsString(currencyDto);
+        pw.write(currencyAsString);
+    }
+
+    private static String getValidParameter(HttpServletRequest req, String parameterName) {
+        String parameter = req.getParameter(parameterName);
+        if (parameter == null || parameter.isBlank()) {
+            //throw error
+        }
+        return parameter;
     }
 }
