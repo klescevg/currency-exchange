@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface ExchangeRateDao {
     void insert(ExchangeRate exchangeRate);
-    void update(int id, int rate);
+    void update(ExchangeRate exchangeRate);
     ExchangeRate findByCodes(String codes);
     List<ExchangeRate> findAll();
 }
