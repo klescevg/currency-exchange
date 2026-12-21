@@ -4,12 +4,12 @@ public class ExchangeRate {
     private int id;
     private int baseCurrencyId;
     private int targetCurrencyId;
-    private int rate;
+    private double rate;
 
     public ExchangeRate() {
     }
 
-    public ExchangeRate(int baseCurrencyId, int targetCurrencyId, int rate) {
+    public ExchangeRate(int baseCurrencyId, int targetCurrencyId, double rate) {
         this.baseCurrencyId = baseCurrencyId;
         this.targetCurrencyId = targetCurrencyId;
         this.rate = rate;
@@ -39,11 +39,11 @@ public class ExchangeRate {
         this.targetCurrencyId = targetCurrencyId;
     }
 
-    public int getRate() {
+    public double getRate() {
         return rate;
     }
 
-    public void setRate(int rate) {
+    public void setRate(double rate) {
         this.rate = rate;
     }
 }
