@@ -1,4 +1,4 @@
 package com.klescevg.currencyexchange.dto;
 
-public record ExchangeRateDto(int id, int baseCurrencyId, int targetCurrencyId, double rate) {
+public record ExchangeRateDto(int id, CurrencyDto baseCurrency, CurrencyDto targetCurrency, double rate) {
 }
