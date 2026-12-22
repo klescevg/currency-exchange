@@ -1,13 +1,16 @@
 package com.klescevg.currencyexchange.service;
 
-import com.klescevg.currencyexchange.dao.CurrencyDaoImpl;
 import com.klescevg.currencyexchange.dao.ExchangeRateDao;
-import com.klescevg.currencyexchange.dao.ExchangeRateDaoImpl;
 import com.klescevg.currencyexchange.dto.CurrencyDto;
 import com.klescevg.currencyexchange.dto.ExchangeRateCreationDto;
 import com.klescevg.currencyexchange.dto.ExchangeRateDto;
 import com.klescevg.currencyexchange.mapper.ExchangeRateMapper;
 import com.klescevg.currencyexchange.model.ExchangeRate;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class ExchangeRateService {
     private final ExchangeRateDao exchangeRateDao;
@@ -37,5 +40,33 @@ public class ExchangeRateService {
         ExchangeRate exchangeRate = exchangeRateDao.findByCurrencyIds(baseCurrencyDto.id(), targetCurrencyDto.id());
 
         return ExchangeRateMapper.toDto(exchangeRate, baseCurrencyDto, targetCurrencyDto);
+    }
+
+    public List<ExchangeRateDto> getExchangeRates() {
+        List<ExchangeRate> exchangeRates = exchangeRateDao.findAll();
+        List<ExchangeRateDto> exchangeRateDtos = new ArrayList<>();
+
+        Map<Integer, CurrencyDto> currencyDtosById = buildCurrencyDtoMap();
+
+        for (ExchangeRate exchangeRate : exchangeRates) {
+            CurrencyDto baseCurrencyDto = currencyDtosById.get(exchangeRate.getBaseCurrencyId());
+            CurrencyDto targetCurrencyDto = currencyDtosById.get(exchangeRate.getTargetCurrencyId());
+
+            ExchangeRateDto exchangeRateDto = ExchangeRateMapper.toDto(exchangeRate, baseCurrencyDto, targetCurrencyDto);
+            exchangeRateDtos.add(exchangeRateDto);
+        }
+
+        return exchangeRateDtos;
+    }
+
+    private Map<Integer, CurrencyDto> buildCurrencyDtoMap() {
+        Map<Integer, CurrencyDto> currencyDtosById = new HashMap<>();
+        List<CurrencyDto> currencyDtos = currencyService.getCurrencies();
+
+        for (CurrencyDto currencyDto : currencyDtos) {
+            currencyDtosById.put(currencyDto.id(), currencyDto);
+        }
+
+        return currencyDtosById;
     }
 }
