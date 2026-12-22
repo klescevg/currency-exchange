@@ -18,7 +18,7 @@ public final class ConnectionManager {
             throw new RuntimeException(e);
         }
 
-        DB_URL = "jdbc:sqlite:" + getPathToDatabase();
+        DB_URL = "jdbc:sqlite:" + getPathToDatabase() + "?foreign_keys=on";
     }
 
     private ConnectionManager() {}
