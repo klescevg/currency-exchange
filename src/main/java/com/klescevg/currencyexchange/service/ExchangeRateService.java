@@ -59,6 +59,17 @@ public class ExchangeRateService {
         return exchangeRateDtos;
     }
 
+    public ExchangeRateDto updateExchangeRate(String baseCurrencyCode, String targetCurrencyCode, double rate) {
+        CurrencyDto baseCurrencyDto = currencyService.getCurrency(baseCurrencyCode);
+        CurrencyDto targetCurrencyDto = currencyService.getCurrency(targetCurrencyCode);
+
+        ExchangeRate exchangeRate = exchangeRateDao.findByCurrencyIds(baseCurrencyDto.id(), targetCurrencyDto.id());
+        exchangeRate.setRate(rate);
+        exchangeRateDao.update(exchangeRate);
+
+        return ExchangeRateMapper.toDto(exchangeRate, baseCurrencyDto, targetCurrencyDto);
+    }
+
     private Map<Integer, CurrencyDto> buildCurrencyDtoMap() {
         Map<Integer, CurrencyDto> currencyDtosById = new HashMap<>();
         List<CurrencyDto> currencyDtos = currencyService.getCurrencies();
