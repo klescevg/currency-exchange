@@ -34,7 +34,9 @@ public class ExchangeRateDaoImpl implements ExchangeRateDao {
             updateStmt.setDouble(1, exchangeRate.getRate());
             updateStmt.setInt(2, exchangeRate.getId());
 
-            updateStmt.executeUpdate();
+            if (updateStmt.executeUpdate() == 0) {
+                //throw error
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
