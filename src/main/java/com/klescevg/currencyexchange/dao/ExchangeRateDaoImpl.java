@@ -1,16 +1,16 @@
 package com.klescevg.currencyexchange.dao;
 
 import com.klescevg.currencyexchange.db.ConnectionManager;
-import com.klescevg.currencyexchange.model.Currency;
 import com.klescevg.currencyexchange.model.ExchangeRate;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ExchangeRateDaoImpl implements ExchangeRateDao{
+public class ExchangeRateDaoImpl implements ExchangeRateDao {
     private static final String INSERT_SQL = "INSERT INTO ExchangeRates(BaseCurrencyId, TargetCurrencyId, Rate) VALUES(?, ?, ?)";
     private static final String UPDATE_SQL = "UPDATE ExchangeRates SET Rate = ? WHERE ID = ?";
+    private static final String SELECT_SQL = "SELECT ID, BaseCurrencyId, TargetCurrencyId, Rate FROM ExchangeRates WHERE BaseCurrencyId = ? AND TargetCurrencyId = ?";
     private static final String SELECT_ALL_SQL = "SELECT ID, BaseCurrencyId, TargetCurrencyId, Rate FROM ExchangeRates";
 
     @Override
@@ -41,8 +41,21 @@ public class ExchangeRateDaoImpl implements ExchangeRateDao{
     }
 
     @Override
-    public ExchangeRate findByCodes(String codes) {
-        return null;
+    public ExchangeRate findByCurrencyIds(int baseCurrencyId, int targetCurrencyId) {
+        try (Connection connection = ConnectionManager.getConnection();
+             PreparedStatement selectStmt = connection.prepareStatement(SELECT_SQL)) {
+            selectStmt.setInt(1, baseCurrencyId);
+            selectStmt.setInt(2, targetCurrencyId);
+
+            try (ResultSet resultSet = selectStmt.executeQuery()) {
+                //add validation that resultNext is not false and throw 404 error if so
+                resultSet.next();
+
+                return mapRow(resultSet);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
