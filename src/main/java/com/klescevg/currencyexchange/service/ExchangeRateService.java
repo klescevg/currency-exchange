@@ -1,6 +1,8 @@
 package com.klescevg.currencyexchange.service;
 
+import com.klescevg.currencyexchange.dao.CurrencyDaoImpl;
 import com.klescevg.currencyexchange.dao.ExchangeRateDao;
+import com.klescevg.currencyexchange.dao.ExchangeRateDaoImpl;
 import com.klescevg.currencyexchange.dto.CurrencyDto;
 import com.klescevg.currencyexchange.dto.ExchangeRateCreationDto;
 import com.klescevg.currencyexchange.dto.ExchangeRateDto;
@@ -26,5 +28,14 @@ public class ExchangeRateService {
         ExchangeRate savedExchangeRate = exchangeRateDao.findByCurrencyIds(baseCurrencyDto.id(), targetCurrencyDto.id());
 
         return ExchangeRateMapper.toDto(savedExchangeRate, baseCurrencyDto, targetCurrencyDto);
+    }
+
+    public ExchangeRateDto getExchangeRate(String baseCurrencyCode, String targetCurrencyCode) {
+        CurrencyDto baseCurrencyDto = currencyService.getCurrency(baseCurrencyCode);
+        CurrencyDto targetCurrencyDto = currencyService.getCurrency(targetCurrencyCode);
+
+        ExchangeRate exchangeRate = exchangeRateDao.findByCurrencyIds(baseCurrencyDto.id(), targetCurrencyDto.id());
+
+        return ExchangeRateMapper.toDto(exchangeRate, baseCurrencyDto, targetCurrencyDto);
     }
 }
