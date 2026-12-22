@@ -1,27 +1,19 @@
 package com.klescevg.currencyexchange.mapper;
 
-import com.klescevg.currencyexchange.dto.ExchangeRateCreationDto;
+import com.klescevg.currencyexchange.dto.CurrencyDto;
 import com.klescevg.currencyexchange.dto.ExchangeRateDto;
 import com.klescevg.currencyexchange.model.ExchangeRate;
 
 public final class ExchangeRateMapper {
-    public ExchangeRateMapper() {
+    private ExchangeRateMapper() {
     }
 
-    public static ExchangeRateDto toDto(ExchangeRate exchangeRate) {
+    public static ExchangeRateDto toDto(ExchangeRate exchangeRate, CurrencyDto baseCurrencyDto, CurrencyDto targetCurrencyDto) {
         return new ExchangeRateDto(
                 exchangeRate.getId(),
-                exchangeRate.getBaseCurrencyId(),
-                exchangeRate.getTargetCurrencyId(),
+                baseCurrencyDto,
+                targetCurrencyDto,
                 exchangeRate.getRate()
-        );
-    }
-
-    public static ExchangeRate toExchangeRate(ExchangeRateCreationDto exchangeRateCreationDto) {
-        return new ExchangeRate(
-                exchangeRateCreationDto.baseCurrencyId(),
-                exchangeRateCreationDto.targetCurrencyId(),
-                exchangeRateCreationDto.rate()
         );
     }
 }
